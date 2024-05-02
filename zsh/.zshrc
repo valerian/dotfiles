@@ -102,6 +102,11 @@ then
     PATH="$HOME/bin:$PATH"
 fi
 
+if [ -d "$HOME/.local/bin" ]
+then
+    PATH="$HOME/.local/bin:$PATH"
+fi
+
 # aliases
 alias zshrc='emacs ~/.zshrc'
 
@@ -162,6 +167,14 @@ then
         # higher keyboard speed in X environment
         xset r rate 150 100 >/dev/null 2>&1
     fi
+fi
+
+# WSL only
+if [ `uname -r | fgrep -i WSL` ]
+then
+    function ccd {
+        cd "`wslpath "$1"`"
+    }
 fi
 
 # disable annoying Ctrl-S flow freeze

@@ -117,6 +117,8 @@
   :config
   (global-undo-tree-mode)
   (global-set-key (kbd "C-.") 'undo-tree-redo)
+  (global-set-key (kbd "C-p") 'undo-tree-redo)
+  (setq undo-tree-history-directory-alist '(("." . "~/.emacs.d/undo")))
   (cheatsheet-add :group "Utils" :key "C-x u" :description "Visualize the undo tree."))
 
 ;; line numbers mode
